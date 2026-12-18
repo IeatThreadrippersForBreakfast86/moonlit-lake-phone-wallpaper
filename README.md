@@ -53,7 +53,7 @@ pip install -r requirements.txt
 python3 scripts/render_wallpaper.py
 ```
 
-The full render takes about 75–90 seconds on a cloud CPU and writes both the MP4 and `output/cover.jpg`. A GitHub Actions workflow (`.github/workflows/build-wallpaper.yml`) rebuilds and commits both files whenever the renderer changes; it can also be started by hand from the Actions tab. Useful options:
+The full render takes about 75–100 seconds on a cloud CPU and writes both the MP4 and `output/cover.jpg`. A GitHub Actions workflow (`.github/workflows/build-wallpaper.yml`) rebuilds and commits both files whenever the renderer changes; it can also be started by hand from the Actions tab. Useful options:
 
 ```bash
 # Quick preview frames at chosen points in the loop (0 to 1)
@@ -75,7 +75,7 @@ Run `python3 scripts/render_wallpaper.py --help` for all options (`--width`, `--
 
 ### Loop check
 
-The rendered frames are mathematically periodic. In the encoded 450-frame MP4, the seam (frame 449 → 0) differs by a median of 0.33 code values and a 99th percentile of 3.0 code values; this matches ordinary keyframe transitions and comes from H.264 re-quantizing fine texture. No ghost frame or duplicate frame is needed.
+The rendered frames are mathematically periodic. In the encoded 450-frame MP4, the seam (frame 449 → 0) differs by a median of 1.0 code values, a 99th percentile of 5.0, and a mean of 1.04. The keyframe boundary at frame 59 → 60 is almost the same (median 1.0, 99th percentile 5.0, mean 1.00). Both come from H.264 re-quantizing fine texture; there is no visible jump, and no ghost or duplicate frame is needed.
 
 ## Source image
 
