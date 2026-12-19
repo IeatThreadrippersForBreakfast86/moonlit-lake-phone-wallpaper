@@ -4,7 +4,9 @@ A seamless, vertical live-wallpaper video made from a single night-lake photogra
 
 [![Cover frame](output/cover.jpg)](output/moonlit-lake-wallpaper-1080x2400.mp4)
 
-**Download:** [moonlit-lake-wallpaper-1080x2400.mp4](output/moonlit-lake-wallpaper-1080x2400.mp4) · **Cover:** [cover.jpg](output/cover.jpg)
+**Download page:** [moonlit-lake-download-pobot8.freebuff.site](https://moonlit-lake-download-pobot8.freebuff.site/) — watch the loop and download the video or cover.
+
+**Direct files:** [moonlit-lake-wallpaper-1080x2400.mp4](output/moonlit-lake-wallpaper-1080x2400.mp4) · [cover.jpg](output/cover.jpg)
 
 ## Specifications
 
@@ -40,6 +42,7 @@ The file has no audio and a standard H.264/yuv420p profile for broad phone suppo
 | `output/cover.jpg` | First frame at full resolution |
 | `assets/source.jpg` | Original 720 × 1600 image supplied for the project |
 | `scripts/render_wallpaper.py` | Complete renderer and encoder |
+| `site/` | Download page source (HTML, CSS, worker, manifest, build script) |
 | `requirements.txt` | Python packages needed to rebuild |
 
 ## Rebuild
@@ -76,6 +79,16 @@ Run `python3 scripts/render_wallpaper.py --help` for all options (`--width`, `--
 ### Loop check
 
 The rendered frames are mathematically periodic. In the encoded 450-frame MP4, the seam (frame 449 → 0) differs by a median of 1.0 code values, a 99th percentile of 5.0, and a mean of 1.04. The keyframe boundary at frame 59 → 60 is almost the same (median 1.0, 99th percentile 5.0, mean 1.00). Both come from H.264 re-quantizing fine texture; there is no visible jump, and no ghost or duplicate frame is needed.
+
+## Download page
+
+The page in `site/` is a small static site with a worker that adds download headers. It previews the wallpaper in a phone frame and offers the MP4 and cover as downloads. To build the hosted files locally:
+
+```bash
+bash site/build.sh
+```
+
+This writes `site-dist/` (ignored by Git), copying the page files and the rendered outputs into the layout in `site/manifest.json`. The live page is at <https://moonlit-lake-download-pobot8.freebuff.site/>.
 
 ## Source image
 
